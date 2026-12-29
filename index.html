@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERP RH • PAIE • CONTRATS — BETON CONSULT TOGO</title>
+  <meta name="description" content="Progiciel RH, paie et contrats de BETON CONSULT TOGO — version web autonome du classeur Excel V9 (étape 2 : paramétrage, ressources humaines, activité).">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Librairies externes (CDN) : Chart.js pour les graphiques, SheetJS pour lire / écrire les fichiers .xlsx -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- ===================== EN-TÊTE PERMANENT ===================== -->
+  <header class="app-header" id="appHeader">
+    <div class="hdr-top">
+      <div class="hdr-title">
+        <h1 id="hdrTitle">ERP RH • PAIE • CONTRATS — BETON CONSULT TOGO</h1>
+        <div class="hdr-sub" id="hdrSub">Bureau d'études &amp; de contrôle — Génie civil | Période de paie : Novembre 2026</div>
+      </div>
+      <div class="hdr-actions" role="toolbar" aria-label="Actions globales">
+        <button class="btn btn-teal"   id="btnImport"  type="button" title="Importer le classeur Excel V9 (ou une sauvegarde .json)">📥 Importer Excel (.xlsx)</button>
+        <button class="btn btn-green"  id="btnJson"    type="button" title="Télécharger une sauvegarde complète au format JSON">💾 Exporter Sauvegarde (.json)</button>
+        <button class="btn btn-purple" id="btnXlsx"    type="button" title="Générer un classeur Excel à partir des données">📊 Exporter Excel (.xlsx)</button>
+        <button class="btn btn-orange" id="btnReset"   type="button" title="Recharger les données de démonstration">🔄 Réinitialiser Démo</button>
+        <input type="file" id="fileInput" accept=".xlsx,.xlsm,.xls,.json" class="hidden">
+      </div>
+    </div>
+    <div class="hdr-session-line">
+      <span id="hdrSessionText">Session : non connectée</span>
+      <span id="hdrStorage">Données : démonstration</span>
+    </div>
+  </header>
+
+  <!-- ===================== NAVIGATION DE FEUILLE ===================== -->
+  <nav class="sheet-nav hidden" id="sheetNav" aria-label="Navigation de feuille"></nav>
+
+  <!-- ===================== CONTENU ===================== -->
+  <main id="view" aria-live="polite"></main>
+
+  <!-- ===================== ONGLETS (ordre exact du classeur) ===================== -->
+  <footer class="tab-strip" id="tabStrip" aria-label="Onglets du classeur"></footer>
+
+  <noscript><div style="padding:20px;font-family:sans-serif;color:#7F1D1D">JavaScript est nécessaire pour utiliser ce logiciel.</div></noscript>
+  <div id="toast-zone" role="status" aria-live="polite"></div>
+  <div id="modal-zone"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
